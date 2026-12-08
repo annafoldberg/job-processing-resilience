@@ -9,6 +9,11 @@ public sealed class RabbitMQConsumer : IEventConsumer
     private IConnection? _connection;
     private IChannel? _channel;
     private string? _queue;
+    private AsyncEventingBasicConsumer? _consumer;
+    public bool IsReady =>
+        _consumer?.IsRunning == true &&
+        _connection?.IsOpen == true &&
+        _channel?.IsOpen == true;
 
     public RabbitMQConsumer(string host, string user, string pass, int port = 5672)
     {
@@ -42,8 +47,9 @@ public sealed class RabbitMQConsumer : IEventConsumer
         // Limit each consumer to one unacknowledged message at a time
         await _channel!.BasicQosAsync(prefetchSize: 0, prefetchCount: 1, global: false);
 
-        var consumer = new AsyncEventingBasicConsumer(_channel!);
-        consumer.ReceivedAsync += async (_, ea) =>
+        _consumer = new AsyncEventingBasicConsumer(_channel!);
+
+        _consumer.ReceivedAsync += async (_, ea) =>
         {
             var delivery = new MessageDelivery(ea.Body, ea.Redelivered);
             var ok = await handler(delivery, ct);
@@ -52,7 +58,7 @@ public sealed class RabbitMQConsumer : IEventConsumer
         };
 
         // Use manual ack since handler returns true or false
-        await _channel!.BasicConsumeAsync(_queue!, autoAck: false, consumer, ct);
+        await _channel!.BasicConsumeAsync(_queue!, autoAck: false, _consumer, ct);
         await Task.Delay(Timeout.Infinite, ct);
     }
 

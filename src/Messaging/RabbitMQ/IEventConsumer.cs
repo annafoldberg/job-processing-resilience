@@ -6,6 +6,8 @@ namespace Messaging.RabbitMQ;
 /// </summary>
 public interface IEventConsumer : IAsyncDisposable
 {
+    bool IsReady { get; }
+    
     /// <summary>
     /// Subscribes to a RabbitMQ exchange by declaring the exchange and queue,
     /// and binding them together.
