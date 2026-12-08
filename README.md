@@ -24,7 +24,7 @@ Create `secret.yaml` from each `secret.yaml.tpl` and replace placeholder values 
    ```
 2. Create namespace:
    ```bash
-   kubectl apply -f k8s/namespace.yaml  
+   kubectl apply -f k8s/namespace.yaml
    ```
 3. Apply RabbitMQ secret:
    ```bash
@@ -37,6 +37,7 @@ Create `secret.yaml` from each `secret.yaml.tpl` and replace placeholder values 
 5. Apply application manifests:
    ```bash
    kubectl apply -f k8s/api
+   kubectl apply -f k8s/worker
    ```
 6. Verify that the pods are running:
     ```bash
