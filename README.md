@@ -1,6 +1,5 @@
 # Job Processing Resilience
 
-
 ## Run Locally
 > This setup has been developed and tested on macOS. Some commands may differ on other operating systems.
 
@@ -14,7 +13,7 @@
    ```
 
 #### Configure Secrets
-Create `secret.yaml` from `secret.yaml.tpl` and replace placeholder values with real secrets.
+Create `secret.yaml` from each `secret.yaml.tpl` and replace placeholder values with real secrets.
 
 #### Kubernetes Cluster in Kind
 > Commands must be executed from the repository root.  
@@ -35,13 +34,24 @@ Create `secret.yaml` from `secret.yaml.tpl` and replace placeholder values with 
    ```bash
    helm install rabbitmq oci://registry-1.docker.io/cloudpirates/rabbitmq --namespace job-processing -f k8s/rabbitmq/values.yaml
    ```
-5. Verify that the pod is running:
+5. Apply application manifests:
+   ```bash
+   kubectl apply -f k8s/api
+   ```
+6. Verify that the pods are running:
     ```bash
     kubectl get pods -A
     ```
 
 #### Cluster Verification
 The local Kubernetes deployment can be inspected with `kubectl` or `k9s`.  
+
+#### Access the API
+Forward the API Service port to localhost:
+```bash
+kubectl port-forward service/api 8080:8080 -n job-processing
+```
+While port forwarding is active, the API is accessible at `http://localhost:8080`.
 
 #### Cleanup
 Remove the kind cluster:
