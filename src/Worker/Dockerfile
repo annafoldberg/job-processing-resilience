@@ -25,7 +25,7 @@ WORKDIR /src/Worker
 RUN dotnet publish -c Release -o /out
 
 # Runtime stage
-FROM mcr.microsoft.com/dotnet/runtime:10.0-noble-chiseled
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled
 WORKDIR /app
 COPY --from=build /out .
 ENTRYPOINT ["dotnet", "Worker.dll"]
