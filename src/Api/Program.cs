@@ -7,6 +7,7 @@ builder.Services.AddScoped<IJobService, JobService>();
 builder.Services.AddMessaging(builder.Configuration);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
@@ -19,5 +20,8 @@ if (app.Environment.IsDevelopment())
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapHealthChecks("/healthz/ready");
+app.MapHealthChecks("/healthz/live");
 
 app.Run();
