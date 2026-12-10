@@ -26,22 +26,24 @@ Create `secret.yaml` from each `secret.yaml.tpl` and replace placeholder values 
    ```bash
    kubectl apply -f k8s/namespace.yaml
    ```
-3. Apply RabbitMQ secret:
+3. Apply secrets:
    ```bash
    kubectl apply -f k8s/rabbitmq/secret.yaml
+   kubectl apply -f k8s/postgresql/secret.yaml
    ```
-4. Install RabbitMQ Helm chart:
+4. Install Helm charts:
    ```bash
-   helm install rabbitmq oci://registry-1.docker.io/cloudpirates/rabbitmq --namespace job-processing -f k8s/rabbitmq/values.yaml
+   helm install rabbitmq oci://registry-1.docker.io/cloudpirates/rabbitmq --namespace job-processing -f k8s/rabbitmq/values.yaml --wait
+   helm install postgresql oci://registry-1.docker.io/bitnamicharts/postgresql --namespace job-processing -f k8s/postgresql/values.yaml --wait
    ```
 5. Apply application manifests:
    ```bash
    kubectl apply -f k8s/api
    kubectl apply -f k8s/worker
    ```
-6. Verify that the pods are running:
+6. Verify that the pods are ready:
     ```bash
-    kubectl get pods -A
+    kubectl get pods -n job-processing
     ```
 
 #### Cluster Verification

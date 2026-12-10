@@ -8,3 +8,7 @@ data:
   RabbitMQ__Host: "rabbitmq"
   RabbitMQ__Port: "5672"
   RabbitMQ__User: "job-processing"
+  JobProcessingDatabase__Host: "postgresql"
+  JobProcessingDatabase__Port: "5432"
+  JobProcessingDatabase__Name: "job_processing"
+  JobProcessingDatabase__User: "job-processing"
