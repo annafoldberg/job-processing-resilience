@@ -102,4 +102,17 @@ public class JobProcessingWorker : BackgroundService
 
         return true; // Ack
     }
+
+    public override async Task StopAsync(CancellationToken ct)
+    {
+        try
+        {
+            // Stop accepting new messages
+            await _consumer.StopAsync(ct);
+        }
+        finally
+        {
+            await base.StopAsync(ct);
+        }
+    }
 }
