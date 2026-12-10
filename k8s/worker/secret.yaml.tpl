@@ -5,3 +5,4 @@ metadata:
   namespace: job-processing
 stringData: 
   RabbitMQ__Password: "<password>"
+  JobProcessingDatabase__Password: "<user-password>"

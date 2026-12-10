@@ -1,0 +1,4 @@
+auth:
+  username: "job-processing"
+  database: "job_processing"
+  existingSecret: "postgresql-secret"
