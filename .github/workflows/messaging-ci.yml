@@ -1,13 +1,25 @@
-name: Pack and Publish NuGet
+# CI workflow for Messaging
+# - Builds and packs Messaging on pull requests to main and dev.
+# - Builds, packs, and publishes Messaging NuGet to GitHub Packages on push to main and dev.
+
+name: Messaging CI
 
 on:
   push:
     branches:
-      - dev
       - main
+      - dev
     paths:
       - 'src/Messaging/**'
       - '.github/workflows/messaging-ci.yml'
+  pull_request:
+    branches:
+      - main
+      - dev
+    paths:
+      - 'src/Messaging/**'
+      - '.github/workflows/messaging-ci.yml'
+
 
 permissions:
   contents: read
@@ -44,4 +56,5 @@ jobs:
           dotnet pack ./src/Messaging/Messaging.csproj -c Release --no-build -o ./out
 
       - name: Publish to GitHub Packages
+        if: github.event_name == 'push'
         run: dotnet nuget push ./out/*.nupkg --source github --skip-duplicate
