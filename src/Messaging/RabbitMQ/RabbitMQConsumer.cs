@@ -10,6 +10,8 @@ public sealed class RabbitMQConsumer : IEventConsumer
     private IChannel? _channel;
     private string? _queue;
     private AsyncEventingBasicConsumer? _consumer;
+    private string? _consumerTag;
+    private TaskCompletionSource? _consumerStopped;
     public bool IsReady =>
         _consumer?.IsRunning == true &&
         _connection?.IsOpen == true &&
@@ -23,7 +25,8 @@ public sealed class RabbitMQConsumer : IEventConsumer
             UserName = user,
             Password = pass,
             Port = port,
-            AutomaticRecoveryEnabled = true
+            AutomaticRecoveryEnabled = true,
+            ConsumerDispatchConcurrency = 1
         };
     }
 
@@ -48,6 +51,8 @@ public sealed class RabbitMQConsumer : IEventConsumer
         await _channel!.BasicQosAsync(prefetchSize: 0, prefetchCount: 1, global: false);
 
         _consumer = new AsyncEventingBasicConsumer(_channel!);
+        
+        _consumerStopped = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
         _consumer.ReceivedAsync += async (_, ea) =>
         {
@@ -57,9 +62,31 @@ public sealed class RabbitMQConsumer : IEventConsumer
             else await _channel!.BasicNackAsync(ea.DeliveryTag, multiple: false, requeue: true, ct);
         };
 
+        // Signal completion when the consumer is unregistered
+        _consumer.UnregisteredAsync += (_, _) =>
+        {
+            _consumerStopped.TrySetResult();
+            return Task.CompletedTask;
+        };
+
         // Use manual ack since handler returns true or false
-        await _channel!.BasicConsumeAsync(_queue!, autoAck: false, _consumer, ct);
+        _consumerTag = await _channel!.BasicConsumeAsync(_queue!, autoAck: false, _consumer, ct);
         await Task.Delay(Timeout.Infinite, ct);
+    }
+
+    public async Task StopAsync(CancellationToken ct)
+    {
+        // Cancel the consumer subscription
+        if (_channel?.IsOpen == true && _consumerTag is not null)
+        {
+            await _channel.BasicCancelAsync(_consumerTag, cancellationToken: ct);
+
+            // Wait for ongoing message processing and acknowledgement
+            if (_consumerStopped is not null) await _consumerStopped.Task.WaitAsync(ct);
+        }
+
+        // Dispose of the channel and connection
+        await DisposeAsync();
     }
 
     public async ValueTask DisposeAsync()
