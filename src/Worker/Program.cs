@@ -19,6 +19,10 @@ builder.Services.AddHealthChecks()
         "rabbitmq-consumer",
         tags: new[] { "ready" });
 
+// Graceful shutdown
+builder.Services.Configure<HostOptions>(options =>
+    options.ShutdownTimeout = TimeSpan.FromSeconds(30));
+
 var app = builder.Build();
 
 await app.MigrateDatabaseAsync();
