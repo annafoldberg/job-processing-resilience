@@ -15,6 +15,13 @@
 #### Configure Secrets
 Create `secret.yaml` from each `secret.yaml.tpl` and replace placeholder values with real secrets.
 
+Secret values can be generated using:
+```bash
+openssl rand -hex 32
+```
+
+Ensure that the RabbitMQ and PostgreSQL passwords match those configured in the corresponding API and Worker secrets.
+
 #### Kubernetes Cluster in Kind
 > Commands must be executed from the repository root.  
 > Docker Desktop must be running as kind relies on Docker to create the cluster.
@@ -33,8 +40,8 @@ Create `secret.yaml` from each `secret.yaml.tpl` and replace placeholder values 
    ```
 4. Install Helm charts:
    ```bash
-   helm install rabbitmq oci://registry-1.docker.io/cloudpirates/rabbitmq --namespace job-processing -f k8s/rabbitmq/values.yaml --wait
-   helm install postgresql oci://registry-1.docker.io/bitnamicharts/postgresql --namespace job-processing -f k8s/postgresql/values.yaml --wait
+   helm install rabbitmq oci://registry-1.docker.io/cloudpirates/rabbitmq --version 0.21.34 --namespace job-processing -f k8s/rabbitmq/values.yaml --wait
+   helm install postgresql oci://registry-1.docker.io/bitnamicharts/postgresql --version 18.12.32 --namespace job-processing -f k8s/postgresql/values.yaml --wait
    ```
 5. Apply application manifests:
    ```bash
