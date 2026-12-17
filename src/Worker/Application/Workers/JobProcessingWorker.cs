@@ -86,7 +86,7 @@ public class JobProcessingWorker : BackgroundService
             return true; // Ack
         }
 
-        // Persist job and job attempt
+        // Persist job and processing attempt
         await context.SaveChangesAsync(ct);
 
         // Simulate job processing with fixed duration
@@ -107,7 +107,7 @@ public class JobProcessingWorker : BackgroundService
     {
         try
         {
-            // Stop accepting new messages
+            // Graceful shutdown of consumer
             await _consumer.StopAsync(ct);
         }
         finally

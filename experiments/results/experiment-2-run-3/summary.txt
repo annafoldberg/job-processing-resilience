@@ -1,0 +1,10 @@
+ registered_jobs | completed_jobs 
+-----------------+----------------
+              20 |             20
+(1 row)
+
+ total_attempts | completed_attempts | incomplete_attempts | redelivered_attempts | skipped_attempts 
+----------------+--------------------+---------------------+----------------------+------------------
+             21 |                 20 |                   1 |                    1 |                0
+(1 row)
+

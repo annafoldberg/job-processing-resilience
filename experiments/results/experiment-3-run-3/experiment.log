@@ -1,0 +1,47 @@
+[2026-12-12T13:14:58Z] Job 1
+{"jobId":"32174597-9539-413b-9f12-043a89ea4f0f"}
+[2026-12-12T13:15:00Z] Job 2
+{"jobId":"196096b5-b38f-492a-ae17-cd20b3d075e1"}
+[2026-12-12T13:15:02Z] Job 3
+{"jobId":"a5a6cf94-6788-4009-b88d-bdb4f4d3d38b"}
+[2026-12-12T13:15:04Z] Job 4
+{"jobId":"f2990b5a-b29f-4a33-9a0a-32d213863d48"}
+[2026-12-12T13:15:06Z] Job 5
+{"jobId":"d43578c9-821d-40b2-8ad1-83302700f56f"}
+[2026-12-12T13:15:08Z] Triggering rolling update
+deployment.apps/worker restarted
+[2026-12-12T13:15:08Z] Job 6
+Waiting for deployment "worker" rollout to finish: 1 old replicas are pending termination...
+{"jobId":"b8576911-6777-4cb5-bd78-9eb44f4bcbcf"}
+[2026-12-12T13:15:10Z] Job 7
+{"jobId":"84d650ca-3214-4bf7-bd2b-809ac691065a"}
+Waiting for deployment "worker" rollout to finish: 1 old replicas are pending termination...
+deployment "worker" successfully rolled out
+[2026-12-12T13:15:10Z] Rolling update completed
+[2026-12-12T13:15:12Z] Job 8
+{"jobId":"523c4f41-a5a9-4ce2-87ab-c455323f5b4d"}
+[2026-12-12T13:15:14Z] Job 9
+{"jobId":"a7b890e0-5440-4631-a1f3-b8e44d061f10"}
+[2026-12-12T13:15:16Z] Job 10
+{"jobId":"06b7770a-3a83-4d6d-8b4d-4a6f2f20e6b2"}
+[2026-12-12T13:15:18Z] Job 11
+{"jobId":"f10ac1b2-d4d7-4083-8ca2-9a6c70d7bebc"}
+[2026-12-12T13:15:20Z] Job 12
+{"jobId":"8a6d68ac-8bd7-428d-9c36-ea6255cbab93"}
+[2026-12-12T13:15:23Z] Job 13
+{"jobId":"3164dca6-366d-4703-a101-343cf724880e"}
+[2026-12-12T13:15:25Z] Job 14
+{"jobId":"dfd1d53a-6325-4d22-8ccb-d2cd271b5a7a"}
+[2026-12-12T13:15:27Z] Job 15
+{"jobId":"b2187bc5-8851-4f0b-946a-ddbc75a59c3d"}
+[2026-12-12T13:15:29Z] Job 16
+{"jobId":"7f0e8807-f784-4bb3-afa0-2e58ec7edf16"}
+[2026-12-12T13:15:31Z] Job 17
+{"jobId":"a8529f28-a4ef-4abc-88d1-8194aaa338d5"}
+[2026-12-12T13:15:33Z] Job 18
+{"jobId":"288dd0e9-6175-4fbc-a005-bff1354f1af8"}
+[2026-12-12T13:15:35Z] Job 19
+{"jobId":"95c313af-02be-4662-8086-ccb4b45136af"}
+[2026-12-12T13:15:37Z] Job 20
+{"jobId":"137aebe4-d4ff-4add-9fc3-04cea4fcdee5"}
+[2026-12-12T13:15:39Z] Job submission completed
