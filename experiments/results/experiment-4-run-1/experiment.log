@@ -1,0 +1,49 @@
+[2026-12-12T14:39:25Z] Job 1
+{"jobId":"33d7e344-fda8-4229-ba2a-e5d6830079f9"}
+[2026-12-12T14:39:27Z] Job 2
+{"jobId":"5fca969a-4e61-4461-b296-5df42506f19a"}
+[2026-12-12T14:39:29Z] Job 3
+{"jobId":"7c745e43-5d89-46a8-a396-0d77a4a87c73"}
+[2026-12-12T14:39:31Z] Job 4
+{"jobId":"76b793bf-fedc-4f7c-826d-dbd8e5f05a0d"}
+[2026-12-12T14:39:33Z] Job 5
+{"jobId":"525bc62b-0b26-47a1-bca1-bcbd4f489c51"}
+[2026-12-12T14:39:35Z] Triggering rolling update
+[2026-12-12T14:39:35Z] Job 6
+deployment.apps/worker restarted
+{"jobId":"32c9e3ae-b00d-4a81-9ff7-c183ea7f109e"}
+Waiting for deployment spec update to be observed...
+Waiting for deployment "worker" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "worker" rollout to finish: 1 old replicas are pending termination...
+[2026-12-12T14:39:37Z] Job 7
+{"jobId":"aad5f1de-e4b1-4cae-8d75-cfb7d8ce1794"}
+Waiting for deployment "worker" rollout to finish: 1 old replicas are pending termination...
+deployment "worker" successfully rolled out
+[2026-12-12T14:39:38Z] Rolling update completed
+[2026-12-12T14:39:40Z] Job 8
+{"jobId":"489e6e98-b73a-426c-af81-061d5fbe8118"}
+[2026-12-12T14:39:42Z] Job 9
+{"jobId":"56c24e30-6da6-4a8e-b6cf-fc2bd143100d"}
+[2026-12-12T14:39:44Z] Job 10
+{"jobId":"6737acaf-566b-484e-96a3-04eb0e0e4157"}
+[2026-12-12T14:39:46Z] Job 11
+{"jobId":"2e8880a9-a99b-45c2-af95-123d9619f543"}
+[2026-12-12T14:39:48Z] Job 12
+{"jobId":"63ad02cc-db36-4a7e-9ce3-2b3c2468f035"}
+[2026-12-12T14:39:50Z] Job 13
+{"jobId":"3332083e-e403-4345-b119-91a6ca3a050f"}
+[2026-12-12T14:39:52Z] Job 14
+{"jobId":"36d6d516-e82a-4abc-ba91-6616610817fa"}
+[2026-12-12T14:39:54Z] Job 15
+{"jobId":"189fee31-3a74-47f6-8dea-e30453a977e2"}
+[2026-12-12T14:39:56Z] Job 16
+{"jobId":"567ccae8-5c61-4831-a586-bab838861e13"}
+[2026-12-12T14:39:58Z] Job 17
+{"jobId":"d89daa90-da93-4d1e-9272-f257ffde4e5d"}
+[2026-12-12T14:40:00Z] Job 18
+{"jobId":"688a7f2c-be02-42ae-8694-af4f16987c55"}
+[2026-12-12T14:40:02Z] Job 19
+{"jobId":"75494a39-326a-48cb-aca1-2951c35606e6"}
+[2026-12-12T14:40:04Z] Job 20
+{"jobId":"e34bce01-3b9b-4bee-805b-5e5d51fc4c16"}
+[2026-12-12T14:40:06Z] Job submission completed

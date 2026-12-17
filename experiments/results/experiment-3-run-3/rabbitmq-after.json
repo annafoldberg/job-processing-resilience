@@ -1,0 +1,6 @@
+{
+  "ack": 240,
+  "redeliver": 9,
+  "messages_ready": 0,
+  "messages_unacknowledged": 0
+}
