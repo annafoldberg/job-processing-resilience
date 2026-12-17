@@ -1,0 +1,6 @@
+auth:
+  enabled: true
+  username: "job-processing"
+  existingSecret: "rabbitmq-secret"
+  existingPasswordKey: "password"
+  existingErlangCookieKey: "erlang-cookie"

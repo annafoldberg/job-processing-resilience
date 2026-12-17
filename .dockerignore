@@ -1,0 +1,28 @@
+# .NET build artifacts
+**/bin/
+**/obj/
+**/publish/
+**/out/
+
+# Local configuration
+**/appsettings.Development.json
+.env
+.env.*
+
+# Version control
+.git/
+
+# IDE and editor files
+.vs/
+.vscode/
+.idea/
+
+# OS-generated files
+.DS_Store
+._*
+
+# Logs and temporary files
+**/logs/
+*.log
+*.tmp
+*.bak
